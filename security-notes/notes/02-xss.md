@@ -1,1 +1,0 @@
-# Cross-site Scripting (XSS)
