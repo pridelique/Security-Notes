@@ -18,5 +18,6 @@
 
 ## Shortcuts
 - `Ctrl + R` = Send to Repeater
+- `Ctrl + U` = Change to URL
 
 ## Tips
