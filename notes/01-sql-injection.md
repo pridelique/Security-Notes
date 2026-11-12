@@ -22,6 +22,12 @@ comment indicator (ข้างหลังถือเป็น comment)
 ### 1=1
 always true 
 ใช้จริงเติม + เช่น +OR+1=1
+### URL encode 
+ก่อนส่ง ตั้งแต่ ' ถึง -- (Ctrl + U)
+### string 
+ต้องอยู่ใน ' '
+### || 
+ตัวเชื่อม string
 
 ## SQL injection examples
 ### Retrieving hidden data
@@ -141,9 +147,4 @@ ResultSet resultSet = statement.executeQuery();
 ```
 '+UNION+SELECT+NULL,username||'~'||password+FROM+users--
 ```
-
-## Syntax
-- URL encode ก่อนส่ง ตั้งแต่ ' ถึง -- (Ctrl + U)
-- string ต้องอยู่ใน ' '
-- || ตัวเชื่อม string
 
