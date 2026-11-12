@@ -61,3 +61,27 @@ You searched for: <img src=1 onerror='/* attck */'>
 - Encode data on output -> encode the output to prevent it from being active code/script
 - Use appropriate response headers -> ใน HTTP response ที่ไม่จำเป็นต้องรัน html/js ก็ใส่ Content-Type ให้ถูกต้อง
 - Content Security Policy (CSP)
+
+# Labs
+- [x] Reflected XSS into HTML context with nothing encoded
+- [x] Stored XSS into HTML context with nothing encoded
+- [x] DOM XSS in document.write sink using source location.search
+- [x] DOM XSS in innerHTML sink
+
+## case 1 (reflected XSS)
+เอา <script>alert(1)</script> ใส่ในหน้า search ซึ่งถือเป็นการรันแค่รอบเดียว และคนที่โดนคือคนที่กดลิ้งค์นั้นเท่านั้น เก็บใน URL/request
+
+## case 2 (stored xss)
+เอา <script>alert(1)</script> ใส่ใน comment
+ซึ่งจะรันทุกครั้งที่มีคนเปิดหน้านั้นเพราะ comment อยู่ตลอด ทุกคนโดน เก็บใน database
+
+## case 3 (DOM XSS in document.write sink using source location.search)
+เว็บนี้เอาสิ่งที่ search ไปใส่ใน attribute ของ img จึงลอง search ว่า
+"><svg onload=alert(1)>
+ดังนั้นทุกครั้งที่รูปนี้โหลดใหม่ จะรัน script นี้ แต่อยู่แค่  1 ครั้งเพราะเป็นหน้า search
+trick : กด inspect/ตรวจสอบ
+
+## case 4 (DOM XSS in innerHTML sink using source location.search)
+เว็บนี้เอาสิ่งที่ search ไปใส่ใน div เป็น span ใหม่ขึ้นมา เลยใส่
+<img src=1 onerror=alert(1)> 
+อยู่แค่  1 ครั้งเพราะเป็นหน้า search แต่รันแน่ ๆ เพราะ src ไม่ถูกต้องทำให้เกิด error ทำให้ onerror เป็นจริง
