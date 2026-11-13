@@ -86,7 +86,7 @@ when app processes user input from HTTP request and incorporate it into SQL quer
 when app takes user input from HTTP request and stores it for future use (เก็บใน database) ยังไม่มี valnerability ไปมีตอน handle different HTTP request -> app เอา stored data มาใช้แล้วทำเหมือน first-order
 
 ## Examining the database
-### SQL injection sheat sheet by PortSwigger
+### SQL injection cheat sheet by PortSwigger
 https://portswigger.net/web-security/sql-injection/cheat-sheet
 
 ## How to prevent SQL injection
