@@ -106,6 +106,22 @@ ResultSet resultSet = statement.executeQuery();
 - โครงของ query ที่มี ? เป็นช่องว่างไว้ -> database จะรู้ว่าคำสั่งมีหน้าตาแบบนี้
 - ค่าที่ใส่ใน ? ส่งไปทีหลัง -> database จะมองเป็นข้อมูล ไม่ใช่คำสั่ง สมมติมี input เข้ามาว่า Gifts' OR 1=1-- แทนที่จะมองเป็นคำสั่ง ก็มองเป็นหมวดหมู่ที่กำลังหา และถ้าไม่มี match ก็ไม่ส่งอะไรกลับมา
 
+## Querying the database type and version
+| Database type | Query |
+|------|-----------|
+| Microsoft, MySQL | SELECT @@version |
+| Oracle | SELECT * FROM v$version |
+
+## Listing the contents of the database
+```sql
+SELECT * FROM information_chema.tables
+```
+ให้ข้อมูล table ทั้งหมด
+```sql
+SELECT * FROM information_schema.columns WHERE table_name = 'Users'
+```
+ให้ข้อมูล column ทั้งหมดในตารางชื่อ Users
+
 # Labs
 - [x] SQL injection in WHERE clause allowing retrieval of hidden data
 - [x] SQL injection allowing login bypass
