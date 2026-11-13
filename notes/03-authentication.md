@@ -51,4 +51,9 @@ verification-code=123456
 #### changing user passwords
 - ต้องให้กรอก password เดิมก่อนด้วย
 
+## Labs
+- [x] Username enumeration via different responses
+- [x] 2FA simple bypass
+- [x] Password reset broken logic
+
 
