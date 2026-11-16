@@ -4,8 +4,7 @@
 - [PortSwigger](https://portswigger.net)
 
 ## Definition
-- allows attacker to masquerade as a victim user
-- works by making the app return malicious JavaScript to the user, once it executes in the browser, attacker can compromise their interation with the app
+- allows an attacker to execute arbitrary JavaScript within the browser of a victim user
 
 ## XSS detection
 - inject a payload that causes your own browser to execute arbitrary JavaScript
