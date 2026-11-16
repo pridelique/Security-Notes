@@ -84,3 +84,21 @@ bypassing :
 - XSS : two way -> รัน JavaScript ใน browser เหยื่อได้ เลยทำได้ทั้งส่ง request และอ่าน response เพราะ script รันในหน้าเว็บของเหยื่อ (same origin)
 - csrf : one way -> ทำได้แค่ให้เหยื่อส่ง request แต่อ่าน response ไม่ได้ เพราะ response ส่งไป browser เหยื่อตาม same origin policy (ห้ามเว็บ origin หนึ่งอ่าน response ของอีก origin) **อ่านได้แค่ response ของเว็บที่เขียนเอง แต่อ่าน response จากเว็บหลัก ในเว็บที่เขียนเองไม่ได้** 
 
+## CSRF Labs
+
+### 1. No defenses
+No CSRF token at all.
+→ Build an auto-submit form pointing to the email-change endpoint, host on exploit server, deliver to victim.
+
+### 2. Token validation depends on request method
+Token checked on POST, not on GET.
+→ Change method to GET and drop the token; use a form/URL that fires a GET request.
+
+### 3. Token validation depends on token being present
+Wrong token rejected, but missing token accepted.
+→ Remove the csrf field entirely from the exploit form, then deliver.
+
+### Labs
+- [x] CSRF vulnerability with no defenses
+- [x] CSRF where token validation depends on request method
+- [x] CSRF where token validation depends on token being present
