@@ -48,6 +48,9 @@ if (file.getCanonicalPath().startsWith(BASE_DIRECTORY)) {
 }
 ````
 
+## Labs
+- [x] File path traversal, simple case
+
 
 
 
