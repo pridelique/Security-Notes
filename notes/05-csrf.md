@@ -7,9 +7,9 @@
 - allows attacker to induce users to do what they do not intend to do
 
 ## How does it work ?
-### ต้องมี 3 อย่างนี้้
+### ต้องมี 3 อย่างนี้
 - a relevant action : สิ่งที่จะให้เหยื่อทำ
-- cookie-based session handling : ทำให้ HTTP request มีปัญหา ทำให้เว็บต้องใช้ session cookie อย่างเดียวมนการ identify user
+- cookie-based session handling : เว็บใช้ แค่ session cookie ในการ identify user (ไม่มี token อื่น) -> เบราว์เซอร์แนบ cookie อัตโนมัติทุก request แม้มาจากเว็บ attacker
 - no unpredictable request parameters : ทุก parameter ที่เกี่ยวข้องเป็นสิ่งที่ attacker สามารถคาดเดาความหมายได้
 ````
 POST /email/change HTTP/1.1
@@ -36,7 +36,7 @@ email=wiener@normal-user.com
 ถ้าเหยื่อกดเว็บนี้ ก็จะสามารถ trigger HTTP request ในเว็บเดิม และถ้า user log in เว็บนั้นอยู่ ก็จะได้ session cookie มา เหมือนเหยื่อจะเปลี่ยน email address แล้วเปลี่ยนเลย
 
 ## How to deliver a CSRF exploit
-- เหมือนกับ reflected XSS คือใส่ HTML ไว้ในเว็บแล้วให้กดลิ้งค์ หรือใส่ไว้ในเว็บที่มีอยู่แล้ว
+- เหมือนกับ reflected XSS คือใส่ HTML ไว้ในเว็บแล้วให้กดลิงก์ หรือใส่ไว้ในเว็บที่มีอยู่แล้ว
 
 ## Common defences against CSRF
 ### CSRF tokens : 
@@ -48,7 +48,7 @@ email=wiener@normal-user.com
 ```
 ทำให้จากเดิม email=wiener@normal-user.com 
 เป็น csrf=a0b1c2d3e4f5g6h7i8j9&email=wiener@normal-user.com
-(attacker และเว็บที่่สร้างขึ้น ไม่สามารถอ่าน token ของเหยื่อได้ จะเห็นแค่ session ของตัวเอง ทำให้ต้องเดาให้ถูกหมด)
+(attacker และเว็บที่สร้างขึ้น ไม่สามารถอ่าน token ของเหยื่อได้ จะเห็นแค่ session ของตัวเอง ทำให้ต้องเดาให้ถูกหมด)
 bypassing : ถ้าเช็คแค่ POST ไม่เช็ค GET ก็สามารถใช้ GET ในการ bypass ได้
 #### generating 
 CSPRNG ตัวสุ่มเลขที่ปลอดภัยระดับ crypto และ เอา output มาผสมกับข้อมูลเฉพาะของ user แล้ว hash ทั้งก้อน 
@@ -66,13 +66,12 @@ browser security mechanism กำหนดว่า cookie จะถูกส่
 | ค่า | description |
 |----|-------------|
 | Strict | ไม่แนบ cookie เลย |
-| Lax | แนบแค่เฉพาะการคลิกลิงค์ปกติ (GET) ไม่แนบตอน POST ข้ามเว็บ |
+| Lax | แนบแค่เฉพาะการคลิกลิงก์ปกติ (GET) ไม่แนบตอน POST ข้ามเว็บ |
 | None | แนบหมด |
 origin : ทั้งเว็บ (scheme + domain + port)
 site : ประกอบด้วย 
 - scheme -> http/https
-- TLD + 1 (TLD คือ domain สุดท้าย เช่น .com +1 คือก่อนหน้านั้น  1 step)
-ดังนั้น same site != same origin
+- site ดูที่ registrable domain (เช่น example.com) ไม่สน subdomain/port -> a.example.com กับ b.example.com = same site แต่ไม่ same origin
 
 ### Referer-based validation :
 เช็ค Referer header ว่า request มาจากโดเมนตัวเอง ถ้ามาจากเว็บอื่นจะปฏิเสธ 

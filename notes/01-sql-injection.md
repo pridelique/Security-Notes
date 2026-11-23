@@ -51,7 +51,7 @@ SQL query คือ
 ```sql
 SELECT * FROM products WHERE category = 'Gifts' OR 1=1--' AND released = 1
 ```
-ทำให้แสดงทุกอย่าง ไม่จำเป็นต้องเป็น Gifts ก้ได้
+ทำให้แสดงทุกอย่าง ไม่จำเป็นต้องเป็น Gifts ก็ได้
 
 ### Subverting application logic
 #### case 1
@@ -114,7 +114,7 @@ ResultSet resultSet = statement.executeQuery();
 
 ## Listing the contents of the database
 ```sql
-SELECT * FROM information_chema.tables
+SELECT * FROM information_schema.tables
 ```
 ให้ข้อมูล table ทั้งหมด
 ```sql

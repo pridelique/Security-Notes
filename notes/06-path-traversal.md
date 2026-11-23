@@ -4,7 +4,7 @@
 - [PortSwigger](https://portswigger.net)
 
 ## Definition
-- enables attacker to read arbitrary files that is running the app
+- enables attacker to read arbitrary files on the server that is running the app
 - อาจเข้าถึงไฟล์ที่เป็นความลับได้
 
 ## Relative path
@@ -12,7 +12,7 @@
 ใช้ไต่ขึ้นไปจนถึงชื่อไฟล์ที่รู้
 
 ## Absolute path
-เริ่มจากไฟล์ที่รู้ได้เลย จะมองว่าเป็นการเริ่มจาก root แล้วไปที่ไฟล์นั้น
+ใส่ full path จาก root ตรงๆ เช่น /etc/passwd (ไม่ต้องใช้ ../) -> ใช้ได้ตอนเว็บลบ ../ แต่ไม่ได้บล็อก absolute path
 เว็บลบ ../ ออก แต่ absolute ผ่านสามารถใช้ได้
 
 ## Nested traversal
@@ -40,7 +40,7 @@ Double encode: -> %252e%252e%252f (encode % ด้วย)
 ## Prevention
 avoid passing user-supplied input to filesystem APIs, or do it in safer way, by
 - validate the user input before processing it (compare input to the whitelist, or verify if it contains only alphanumeric characters)
-- append input to the base directory -> ใช้ filesystem API ทำ canonicalize (เอาแค่ไฟล์หลัง ../) -> ดูว่ายังเป็น base directory ไหม หมายถึงต้องพิมพ์ path ที่ถูกต้อง 100% ถึงจะ process
+- append input to the base directory -> ให้ระบบคำนวณ path จริงหลังแก้ ../ ออกก่อน (canonicalize) -> แล้วเช็กว่า path จริงนั้นยังขึ้นต้นด้วย base directory ไหม ถ้าไม่ใช่ -> ปฏิเสธ
 ````
 File file = new File(BASE_DIRECTORY, userInput);
 if (file.getCanonicalPath().startsWith(BASE_DIRECTORY)) {

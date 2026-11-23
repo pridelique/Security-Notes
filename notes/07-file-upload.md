@@ -4,7 +4,7 @@
 - [PortSwigger](https://portswigger.net)
 
 ## Definition
-- allows users to upload files to its filesystem without sufficient validation
+- allows attcker to upload files to its filesystem without sufficient validation
 
 ## How do web servers handle requests for static files
 -  สมัยก่อนเป็น static file เกือบหมด (path ใน URL ตรงกับโครงสร้างไฟล์ในเครื่อง) ตอนนี้เป็น dynamic (path ใน URL ไม่เกี่ยวอะไรเลย) แต่server ยังมี static file บ้าง ex. รูป/css

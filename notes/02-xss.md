@@ -30,7 +30,7 @@ https://insecure-website.com/status?message=<script>/* attack */</script>
 ถ้า user กดเข้า URL ที่สอง script จะถูกรันทำตามข้อความ attack ใน session ของเหยื่อ
 
 ### Stored cross-site scripting
-- รับ data จาก untrusted source มาเก็บไว้ใน HTTP response
+- รับ data จาก untrusted source มาเก็บไว้ใน database แล้วแสดงใน response ทีหลัง
 
 ### DOM-based cross-site scripting
 - JavaScript ฝั่ง client เอาข้อมูลจาก untrusted source ไปเขียนลง DOM 
@@ -44,7 +44,7 @@ results.innerHTML = 'You searched for: ' + search;
 
 ใส่ payload:
 ```html
-You searched for: <img src=1 onerror='/* attck */'>
+You searched for: <img src=1 onerror='/* attack */'>
 ```
 ไม่ใช้ <script> เพราะ innerHTML ที่ถูก reset จะไม่รัน <script> เลยใช้ event handler เช่น onerror ที่ยิงเองโดย user ไม่ได้ทำอะไร 
 
@@ -68,7 +68,7 @@ You searched for: <img src=1 onerror='/* attck */'>
 - [x] DOM XSS in innerHTML sink
 
 ## case 1 (reflected XSS)
-เอา <script>alert(1)</script> ใส่ในหน้า search ซึ่งถือเป็นการรันแค่รอบเดียว และคนที่โดนคือคนที่กดลิ้งค์นั้นเท่านั้น เก็บใน URL/request
+เอา <script>alert(1)</script> ใส่ในหน้า search ซึ่งถือเป็นการรันแค่รอบเดียว และคนที่โดนคือคนที่กดลิงก์นั้นเท่านั้น เก็บใน URL/request
 
 ## case 2 (stored xss)
 เอา <script>alert(1)</script> ใส่ใน comment
@@ -77,7 +77,8 @@ You searched for: <img src=1 onerror='/* attck */'>
 ## case 3 (DOM XSS in document.write sink using source location.search)
 เว็บนี้เอาสิ่งที่ search ไปใส่ใน attribute ของ img จึงลอง search ว่า
 "><svg onload=alert(1)>
-ดังนั้นทุกครั้งที่รูปนี้โหลดใหม่ จะรัน script นี้ แต่อยู่แค่  1 ครั้งเพราะเป็นหน้า search
+ปิด img ด้วย "> แล้วสร้าง <svg> ใหม่ พอ svg โหลดเสร็จ -> onload -> รัน
+แต่อยู่แค่  1 ครั้งเพราะเป็นหน้า search
 trick : กด inspect/ตรวจสอบ
 
 ## case 4 (DOM XSS in innerHTML sink using source location.search)

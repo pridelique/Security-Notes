@@ -5,16 +5,16 @@
 
 ## Definition of access control
 - การควบคุมว่า user ไหนทำอะไรได้ไม่ได้
-- depends on authentication, session management ( identifies which HTTP requests are being made by that same user), access control (determines if the user is alloed to perform some actions)
+- depends on authentication, session management ( identifies which HTTP requests are being made by that same user), access control (determines if the user is allowed to perform some actions)
 
 ### Vertical access controls
 different roles have access to different app functions
 
 ### Horizontal access controls
-different roles have access to a subset of resources of the same funnction
+different roles have access to a subset of resources of the same function
 
 ### context-dependent access controls
-restrict access to funtions and resources 
+restrict access to functions and resources 
 
 ## Broken access controls
 ### Vertical privilege escalation
@@ -29,7 +29,8 @@ user gain access to functions they are not allowed to
 ````
 DENY: POST, /admin/deleteUser, managers
 ````
-ซึ่งเป็นการปฏิเสธโดยการใช้ frontend และอนุญาตให้ URL เขียนได้โดย request header แค่ส่ง request เข้าไปก็สามารถเข้าถึงได้แล้ว
+ซึ่งเป็นการปฏิเสธโดยการใช้ frontend กัน method/path ไว้ แต่ backend ยอมรับ method อื่น (POST->GET) หรือ header พิเศษ (X-Original-URL) -> ข้าม rule frontend
+
 #### Broken access control resulting from URL-matching discrepancies
 **แล้วแต่การถอดรหัส**
 - case insensitive
@@ -42,7 +43,7 @@ user can access resources belonging to another user
 - ใช้ GUIDs ทำให้เดา id ของ user อื่นไม่ได้
 
 #### Insecure direct object references (IDORs)
-arises when app uses user-supplied input tto access objects directly
+arises when app uses user-supplied input to access objects directly
 - IDOR vulnerability with direct reference to database objects : parameter ใน URL เรียกข้อมูลจาก database โดยตรง
 - IDOR vulnerability with direct reference to static files : URL path เรียกดูไฟล์โดยตรง
 
