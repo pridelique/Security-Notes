@@ -118,3 +118,6 @@ bypassing : ส่ง OPTIONS request -> ดู response header Allow:
 3. เปลี่ยนชื่อไฟล์เอง (uuid) กัน overwrite + path control
 4. validate ที่ temp ก่อน ค่อยย้ายลง fs จริง (กัน race)
 5. ใช้ framework อย่าเขียน validate เอง
+
+## Labs
+- [x] Remote code execution via web shell upload
