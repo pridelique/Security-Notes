@@ -76,6 +76,7 @@ upload config file เพื่อหลอกให้ server run ให้
 | URL encode | exploit%2Ephp |
 | null byte/semicolon | exploit.asp%00.jpg |
 | nested (ลบรอบเดียว) | exploit.p.phphp → เหลือ .php |
+
 ป้องกันโดย ใช้ allowlist ไม่ใช่ blacklist, validate หลัง decode/normalize แล้ว, ลบ dangerous ext แบบ recursive
 
 ### Flawed validation of the file's contents

@@ -68,6 +68,7 @@ browser security mechanism กำหนดว่า cookie จะถูกส่
 | Strict | ไม่แนบ cookie เลย |
 | Lax | แนบแค่เฉพาะการคลิกลิงก์ปกติ (GET) ไม่แนบตอน POST ข้ามเว็บ |
 | None | แนบหมด |
+
 origin : ทั้งเว็บ (scheme + domain + port)
 site : ประกอบด้วย 
 - scheme -> http/https
