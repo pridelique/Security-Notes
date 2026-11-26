@@ -25,6 +25,7 @@ web server ลบ ../ ก่อนเข้าเว็บ เลยเข้า
 | . | %2e |
 | / | %2f |
 | % | %25 |
+
 Single encode: ../ -> %2e%2e%2f
 Double encode: -> %252e%252e%252f (encode % ด้วย)
 
